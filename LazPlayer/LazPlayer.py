@@ -153,16 +153,24 @@ elif opcao_principal == 2:
                 print("nenhuma playlist foi encontrada.")
             else:
                 print("\nMúsica para a pasta principal")
-                for i, musica in enumerate(musicas, start=1):
+                musicas_principal = []
+                for diretorio, subpastas, arquivos in os.walk(pasta):
+                    if diretorio.startswith(pasta_playlist):
+                        continue
+                    for arq in arquivos:
+                        if arq.endswith(".mp3"):
+                            caminho = os.path.join(diretorio, arq)
+                            musicas_principal.append(caminho)
+                for i, musica in enumerate(musicas_principal, start=1):
                     print(f"{i} {os.path.basename(musica)}")
                 add = int(input("digite o  numero da música para adicionar: ")) - 1
-                if 0 <=add < len(musicas):
-                    destino = os.path.join(playlist_atual, os.path.basename(musicas[add]))
+                if 0 <=add < len(musicas_principal):
+                    destino = os.path.join(playlist_atual, os.path.basename(musicas_principal[add]))
                     if os.path.exists(destino):
                             print("essa música já foi adicionada antes.")
                     else:
-                        shutil.copy(musicas[add], destino)
-                        print(f"adicionada {os.path.basename(musicas[add])}")
+                        shutil.copy(musicas_principal[add], destino)
+                        print(f"adicionada {os.path.basename(musicas_principal[add])}")
                         
         elif opcao == 2:
             if playlist_atual is None:
