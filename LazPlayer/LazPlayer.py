@@ -138,7 +138,7 @@ elif opcao_principal == 2:
         else:
             print("essa playlist já existe.")
     elif subopcao == 2:
-        escolha_pl = int(input("digite o nome da playlist para entrar: ")) - 1
+        escolha_pl = int(input("digite o número da playlist para entrar: ")) - 1
         if 0<= escolha_pl <len(playlists):
             playlist_atual = os.path.join(pasta_playlist, playlists[escolha_pl])
             print(f"entro na playlist '{playlists[escolha_pl]}'")
@@ -210,9 +210,10 @@ elif opcao_principal == 2:
                         tocar(indice_atual)
                         mostrar_menu()
                 elif modo == 2:
-                    [os.path.join(playlist_atual, f) for f in os.listdir(playlist_atual) if f.endswith(".mp3")]
+                    arquivos = [os.path.join(playlist_atual, f) for f in os.listdir(playlist_atual) if f.endswith(".mp3")]
                     lista_final = arquivos[:]
                     print("lista de músicas aleatórias: ")
+                    random.shuffle(lista_final)
                     for i, musica in enumerate(lista_final, start=1):
                         print(f"{i} - {os.path.basename(musica)}")
                     escolha = int(input("digite o número da música para tocar: "))
